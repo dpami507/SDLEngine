@@ -38,6 +38,7 @@ add_subdirectory(src/events)
 add_subdirectory(src/game)
 add_subdirectory(src/graphics)
 add_subdirectory(src/memory)
+add_subdirectory(src/ui)
 
 # Add source to this project's executable.
 add_executable (SDLProject "main.cpp")
@@ -51,13 +52,14 @@ target_link_libraries(asio INTERFACE Threads::Threads)
 # Link SDL3 library and asio
 target_link_libraries(SDLProject PRIVATE SDL3::SDL3)
 target_link_libraries(SDLProject PUBLIC asio)
-target_link_libraries(SDLProject PRIVATE audio core game graphics memory)
+target_link_libraries(SDLProject PRIVATE audio core game graphics memory ui)
 
-# Show SDL3_mixer.dll file so CMake can like work lol
+# Show DLLs
 add_custom_command(TARGET SDLProject POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-    $<TARGET_FILE:SDL3::SDL3>
+    $<TARGET_RUNTIME_DLLS:SDLProject>
     $<TARGET_FILE_DIR:SDLProject>
+    COMMAND_EXPAND_LISTS
 )
 
 # Add resource folder as a directory

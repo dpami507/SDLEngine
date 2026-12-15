@@ -3,6 +3,11 @@
 #include "Timer.h"
 #include "DeltaTime.h"
 
+#include "UIEngine.h"
+#include "Font.h"
+#include "Canvas.h"
+#include "Text.h"
+
 using namespace engine::debug;
 using namespace engine::math;
 using namespace engine::color;
@@ -10,6 +15,7 @@ using namespace engine::audio;
 using namespace engine::memory;
 using namespace engine::graphics;
 using namespace engine::time;
+using namespace engine::ui;
 
 Game* Game::mpsInstance = nullptr;
 
@@ -20,7 +26,13 @@ const uint8_t AUDIO_CLIP_SIZE = SoundManager::getAudioSizeof();
 const uint16_t MAX_AUDIO_CLIPS = 16;
 
 // TODO
-// -
+// - Font Manager using Memory manager
+// - Implement Canvas'
+// - Implement Buttons
+// - Implement Color and Vector2 into Text
+// - Create network folder
+// - Move Asio to network folder
+// - Implement Componet Pattern
 //
 
 //Create static instance
@@ -126,6 +138,11 @@ void Game::doLoop()
     Timer frameTimer;
     DeltaTime deltaTime;
 
+    UIEngine::init();
+    Font mFont("resources/roboto.ttf", 50);
+
+    Text mText("Hello World!", &mFont, 100, 100);
+
     deltaTime.start();
     while (mRunning) {
         //Start timer
@@ -162,6 +179,8 @@ void Game::doLoop()
             player->sprite()->setColor(Color::getRandColor());
             mSoundManager->playAudio("explosion");
         }
+
+        mText.draw(mGraphicsSystem->getRenderer());
 
         //take the normalized direction and multiply it by the speed
         player->transform.position += dir.normalized() * speed * deltaTime.get();

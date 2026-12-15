@@ -17,11 +17,6 @@ const int SCREEN_HEIGHT = 600;
 
 int main(int argc, char* argv[]) {
 
-    //TODO
-    //2. Update game loop so it doesn't use SDL functions 
-    //   a. Add Input System (wait for event ststem in garch)
-    //
-
     // Init Events
     EventSystem::createInstance();
     EventSystem::instance()->init();
@@ -29,7 +24,6 @@ int main(int argc, char* argv[]) {
     //Init Game
     Game::createInstance();
     Game::instnace()->init(SCREEN_WIDTH, SCREEN_HEIGHT, 60);
-
 
     // THE LOOP
     Game::instnace()->doLoop();

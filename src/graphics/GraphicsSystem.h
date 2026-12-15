@@ -22,13 +22,13 @@ namespace engine::graphics
 		void clearToColor(const engine::color::Color& color);
 		void flip();
 
+		SDL_Renderer* getRenderer() { return mRenderer; }
 	private:
 		SDL_Window* mWindow;
 		SDL_Renderer* mRenderer;
 
 		friend class Sprite;
 		SDL_Window* getWindow() { return mWindow; }
-		SDL_Renderer* getRenderer() { return mRenderer; }
 
 		uint32_t mScreenWidth;
 		uint32_t mScreenHeight;
