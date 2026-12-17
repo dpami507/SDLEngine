@@ -25,20 +25,25 @@ namespace engine::graphics
 	{
 		Debug::log(DBG_YELLOW, "[CLEANUP]") << "Cleaning up Graphics System";
 	}
+	void GraphicsSystem::draw(Quad quad, const math::Vector2& position, const math::Vector2& scale, float angle) {
+		SDL_Texture* texture = mTextureManager->getTexture(quad.textureID);
+		quad.destRect.x = position.x; quad.destRect.y = position.y; // pos
+		quad.destRect.w *= scale.x; quad.destRect.h *= scale.y; // scale
 
-	void GraphicsSystem::drawSprite(const Sprite& sprite, const math::Vector2& position, float angle) {
+		SDL_FRect srcRect = toSDLRect(quad.srcRect);
+		SDL_FRect destRect = toSDLRect(quad.destRect);
 
-		SDL_FRect rect;
 		SDL_FPoint rectCenter;
+		rectCenter = { (float)quad.destRect.w / 2, (float)quad.destRect.h / 2 };
 
-		SDL_Texture* texture = mTextureManager->getTexture(sprite.getTextureKey());
+		SDL_SetTextureAlphaMod(texture, quad.color.getAlpha());
+		SDL_SetTextureColorMod(texture, quad.color.getRed(), quad.color.getGreen(), quad.color.getBlue());
 
-		rect = { position.x, position.y, (float)sprite.width(),(float)sprite.height()};
-		rectCenter = { (float)sprite.width() / 2, (float)sprite.height() / 2 };
+		SDL_RenderTextureRotated(mRenderContext->getRenderer(), texture, &srcRect, &destRect, angle, &rectCenter, SDL_FLIP_NONE);
+	}
 
-		// Draw
-		SDL_SetTextureColorMod(texture, sprite.getColor().getRed(), sprite.getColor().getGreen(), sprite.getColor().getBlue());
-		SDL_RenderTextureRotated(mRenderContext->getRenderer(), texture, NULL, &rect, angle, &rectCenter, SDL_FLIP_NONE);
+	SDL_FRect GraphicsSystem::toSDLRect(Rect rect) {
+		return SDL_FRect{ rect.x, rect.y, rect.w, rect.h };
 	}
 
 	/*

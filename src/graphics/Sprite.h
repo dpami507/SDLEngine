@@ -4,6 +4,7 @@
 #include "Tracked.h"
 #include "Vector2.h"
 #include "Color.h"
+#include "DrawTypes.h"
 
 namespace engine::graphics
 {
@@ -21,6 +22,7 @@ namespace engine::graphics
 		inline color::Color getColor() const { return mColor; }
 
 		std::string getTextureKey() const { return mTextureKey; }
+		Quad toQuad() const;
 
 	private:
 		color::Color mColor;

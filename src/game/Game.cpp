@@ -126,12 +126,14 @@ void Game::doLoop()
     mTextureManager->registerTexture("dvd", "resources/dvd.png");
 
     // Create player
-    Sprite* sprite = new Sprite("dvd", 125, 58);
+    Sprite* sprite = new Sprite("dvd", 256, 116);
     GameObject* player = mGameObjectManager->instantiate();
     player->setSprite(sprite);
 
     // Set variables
     player->transform.position = Vector2(10, 10);
+    player->transform.rotationAngle = 0;
+    player->transform.scale = Vector2(.5, .5);
     Vector2 dir = Vector2(1, 1);
     double speed = 500;
 
@@ -155,14 +157,16 @@ void Game::doLoop()
 
         EventSystem::instance()->update();
 
+        player->transform.rotationAngle += deltaTime.get() * speed;
+
         // Change direction if we hit a wall
-        if (player->transform.position.y > mRenderContext->getScreenHeight() - player->sprite()->height())
+        if (player->transform.position.y > mRenderContext->getScreenHeight() - player->sprite()->height() * player->transform.scale.y)
         {
             dir.y = -1;
             player->sprite()->setColor(Color::getRandColor());
             mSoundManager->playAudio("explosion");
         }
-        if (player->transform.position.x > mRenderContext->getScreenWidth() - player->sprite()->width())
+        if (player->transform.position.x > mRenderContext->getScreenWidth() - player->sprite()->width() * player->transform.scale.x)
         {
             dir.x = -1;
             player->sprite()->setColor(Color::getRandColor());
@@ -187,7 +191,7 @@ void Game::doLoop()
         //Update then draw player
         player->update();
 
-        mGraphicsSystem->drawSprite(*player->sprite(), player->transform.position, player->transform.rotationAngle);
+        mGraphicsSystem->draw(player->sprite()->toQuad(), player->transform.position, player->transform.scale, player->transform.rotationAngle);
 
         //mText.draw(mGraphicsSystem->getRenderer());
         //mText2.draw(mGraphicsSystem->getRenderer());

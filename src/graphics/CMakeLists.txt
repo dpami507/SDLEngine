@@ -6,7 +6,9 @@ add_library(graphics STATIC ${GRAPHICS_SOURCES}
         TextureManager.cpp
         TextureManager.h
 		RenderContext.cpp
-		RenderContext.h)
+		RenderContext.h
+        DrawTypes.h
+		Rect.h)
 
 target_include_directories(graphics PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 

@@ -2,6 +2,7 @@
 
 #include "Tracked.h"
 #include "Color.h"
+#include "DrawTypes.h"
 #include "RenderContext.h"
 #include "TextureManager.h"
 
@@ -19,7 +20,7 @@ namespace engine::graphics
 		bool init(RenderContext* renderContext, TextureManager* textureManager);
 		void cleanup();
 
-		void drawSprite(const Sprite& sprite, const math::Vector2& position, float angle);
+		void draw(Quad quad, const math::Vector2& position, const math::Vector2& scale, float angle);
 
 		void clearToColor(const color::Color& color);
 		void flip();
@@ -27,5 +28,7 @@ namespace engine::graphics
 	private:
 		RenderContext* mRenderContext = nullptr;
 		TextureManager* mTextureManager = nullptr;
+
+		SDL_FRect toSDLRect(Rect rect);
 	};
 }
