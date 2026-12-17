@@ -21,5 +21,6 @@ target_include_directories(ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_link_libraries(ui PUBLIC core)
 target_link_libraries(ui PUBLIC memory)
+target_link_libraries(ui PUBLIC graphics)
 target_link_libraries(ui PUBLIC SDL3::SDL3)
 target_link_libraries(ui PUBLIC SDL3_ttf::SDL3_ttf)

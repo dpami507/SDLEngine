@@ -1,11 +1,11 @@
 #pragma once
 #include <iostream>
 #include "Tracked.h"
-#include <SDL3/SDL.h>
+#include <SDL3/SDL_render.h>
 
 namespace engine::ui
 {
-	class UIElement : public engine::memory::Tracked
+	class UIElement : public memory::Tracked
 	{
 	public:
 		UIElement() = default;

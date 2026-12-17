@@ -157,8 +157,6 @@ void Game::doLoop()
 
         EventSystem::instance()->update();
 
-        player->transform.rotationAngle += deltaTime.get() * speed;
-
         // Change direction if we hit a wall
         if (player->transform.position.y > mRenderContext->getScreenHeight() - player->sprite()->height() * player->transform.scale.y)
         {

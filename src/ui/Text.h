@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 #include <SDL3_ttf/SDL_ttf.h>
 
 #include "UIElement.h"

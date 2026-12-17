@@ -14,7 +14,7 @@ namespace engine::graphics
 		//Load image and create texture
 		mTextureKey = textureKey;
 	}
-	Quad Sprite::getQuad() const {
+	Quad Sprite::toQuad() const {
 		Quad quad;
 		quad.color = mColor;
 		quad.textureID = mTextureKey;
