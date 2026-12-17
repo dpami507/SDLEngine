@@ -15,6 +15,7 @@ namespace engine::ui
 		~Text() = default;
 
 		void draw(SDL_Renderer* renderer) override;
+		graphics::Quad toQuad() override;
 
 	private:
 		std::string mText;

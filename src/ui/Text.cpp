@@ -8,17 +8,22 @@ namespace engine::ui
 	}
 	void Text::draw(SDL_Renderer* renderer)
 	{
-		SDL_Surface* surface = TTF_RenderText_Blended(mFont->getFontTTF(), mText.c_str(), 0, SDL_Color(mColor.getRed(), mColor.getGreen(), mColor.getBlue(), mColor.getAlpha()));
-		SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+		TTF_ImageType type;
+		SDL_Surface* glyph = TTF_GetGlyphImage(mFont->getFontTTF(), 'A', &type);
+		SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, glyph);
 
 		SDL_FRect destination;
-		destination.w = surface->w * mScale.x;
-		destination.h = surface->h * mScale.y;
+		destination.w = glyph->w * mScale.x;
+		destination.h = glyph->h * mScale.y;
 		destination.x = mPosition.x;
 		destination.y = mPosition.y;
-		SDL_DestroySurface(surface);
+		SDL_DestroySurface(glyph);
 
 		SDL_RenderTexture(renderer, texture, nullptr, &destination);
 		SDL_DestroyTexture(texture);
+	}
+	graphics::Quad Text::toQuad() {
+		graphics::Quad quad;
+		return quad;
 	}
 }

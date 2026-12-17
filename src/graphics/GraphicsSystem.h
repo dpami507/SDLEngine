@@ -20,7 +20,7 @@ namespace engine::graphics
 		bool init(RenderContext* renderContext, TextureManager* textureManager);
 		void cleanup();
 
-		void draw(Quad quad, const math::Vector2& position, const math::Vector2& scale, float angle);
+		void draw(const Quad& quad);
 
 		void clearToColor(const color::Color& color);
 		void flip();

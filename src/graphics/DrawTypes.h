@@ -2,6 +2,7 @@
 #include <string>
 
 #include "Rect.h"
+#include "Color.h"
 
 namespace engine::graphics {
     struct Quad {

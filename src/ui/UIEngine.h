@@ -1,4 +1,4 @@
-#include <iostream>
+#pragma once
 #include <SDL3_ttf/SDL_ttf.h>
 #include <Tracked.h>
 
@@ -6,6 +6,7 @@
 #include "Font.h"
 #include "Canvas.h"
 #include "Text.h"
+#include "FontManager.h"
 
 namespace engine::ui {
 	class UIEngine : public engine::memory::Tracked
@@ -14,8 +15,8 @@ namespace engine::ui {
 		UIEngine() = default;
 		~UIEngine() = default;
 
-		static void init();
-		static void cleanup();
+		static inline void init();
+		static inline void cleanup();
 
 	private:
 

@@ -25,21 +25,19 @@ namespace engine::graphics
 	{
 		Debug::log(DBG_YELLOW, "[CLEANUP]") << "Cleaning up Graphics System";
 	}
-	void GraphicsSystem::draw(Quad quad, const math::Vector2& position, const math::Vector2& scale, float angle) {
+	void GraphicsSystem::draw(const Quad& quad) {
 		SDL_Texture* texture = mTextureManager->getTexture(quad.textureID);
-		quad.destRect.x = position.x; quad.destRect.y = position.y; // pos
-		quad.destRect.w *= scale.x; quad.destRect.h *= scale.y; // scale
 
 		SDL_FRect srcRect = toSDLRect(quad.srcRect);
 		SDL_FRect destRect = toSDLRect(quad.destRect);
 
 		SDL_FPoint rectCenter;
-		rectCenter = { (float)quad.destRect.w / 2, (float)quad.destRect.h / 2 };
+		rectCenter = { quad.destRect.w / 2, quad.destRect.h / 2 };
 
 		SDL_SetTextureAlphaMod(texture, quad.color.getAlpha());
 		SDL_SetTextureColorMod(texture, quad.color.getRed(), quad.color.getGreen(), quad.color.getBlue());
 
-		SDL_RenderTextureRotated(mRenderContext->getRenderer(), texture, &srcRect, &destRect, angle, &rectCenter, SDL_FLIP_NONE);
+		SDL_RenderTextureRotated(mRenderContext->getRenderer(), texture, &srcRect, &destRect, quad.rotation, &rectCenter, SDL_FLIP_NONE);
 	}
 
 	SDL_FRect GraphicsSystem::toSDLRect(Rect rect) {

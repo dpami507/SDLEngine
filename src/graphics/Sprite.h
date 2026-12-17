@@ -6,6 +6,8 @@
 #include "Color.h"
 #include "DrawTypes.h"
 
+struct Transform;
+
 namespace engine::graphics
 {
 	class Sprite : public memory::Tracked
@@ -22,7 +24,7 @@ namespace engine::graphics
 		inline color::Color getColor() const { return mColor; }
 
 		std::string getTextureKey() const { return mTextureKey; }
-		Quad toQuad() const;
+		Quad toQuad(const Transform& transform) const;
 
 	private:
 		color::Color mColor;

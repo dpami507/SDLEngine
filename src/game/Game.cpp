@@ -28,8 +28,7 @@ const uint16_t MAX_AUDIO_CLIPS = 16;
 // - Implement Buttons
 // - Create network folder
 // - Move Asio to network folder
-// - Implement Componet Pattern
-// - Have Canvas create one large sprite to be drawn (canvas can store )
+// - Implement Component Pattern
 // - Texture Manager use Memory Manager for textures and surfaces
 //
 
@@ -68,6 +67,7 @@ bool Game::init(const uint32_t& width, const uint32_t& height, const uint32_t& g
     mMemoryManager = new MemoryManager();
     mInputTranslator = new InputTranslator();
     mTextureManager = new TextureManager();
+    mFontManager = new FontManager();
 
     bool init = true;
     init &= mMemoryManager->init({ GAME_OBJ_SIZE, AUDIO_CLIP_SIZE }, { MAX_GAME_OBJ_COUNT, MAX_AUDIO_CLIPS });
@@ -76,6 +76,7 @@ bool Game::init(const uint32_t& width, const uint32_t& height, const uint32_t& g
     init &= mGraphicsSystem->init(mRenderContext, mTextureManager);
     init &= mGameObjectManager->init(mMemoryManager);
     init &= mSoundManager->init(mMemoryManager);
+    init &= mFontManager->init();
     mInputTranslator->init();
 
     if (init == false)
@@ -105,6 +106,9 @@ void Game::cleanup()
     delete mSoundManager;
     mSoundManager = nullptr;
 
+    delete mFontManager;
+    mFontManager = nullptr;
+
     delete mGraphicsSystem;
     mGraphicsSystem = nullptr;
 
@@ -131,7 +135,7 @@ void Game::doLoop()
     player->setSprite(sprite);
 
     // Set variables
-    player->transform.position = Vector2(10, 10);
+    player->transform.position = Vector2(100, 100);
     player->transform.rotationAngle = 0;
     player->transform.scale = Vector2(.5, .5);
     Vector2 dir = Vector2(1, 1);
@@ -142,9 +146,10 @@ void Game::doLoop()
     DeltaTime deltaTime;
 
     UIEngine::init();
-    Font mFont("resources/roboto.ttf", 50);
-    Text mText("Hello World!", &mFont, { 100, 100 }, { 1, 1 }, { 0, 255, 0, 255 });
-    Text mText2("Goodbye World!", &mFont, { 100, 400 }, { 1, 1 }, { 255, 0, 0, 255 });
+    mFontManager->registerFont("roboto48", "resources/roboto.ttf", 48);
+
+    Font* font = mFontManager->getFont("roboto48");
+    Text mText("Hello", font);
 
     deltaTime.start();
     while (mRunning) {
@@ -158,25 +163,25 @@ void Game::doLoop()
         EventSystem::instance()->update();
 
         // Change direction if we hit a wall
-        if (player->transform.position.y > mRenderContext->getScreenHeight() - player->sprite()->height() * player->transform.scale.y)
+        if (player->transform.position.y > mRenderContext->getScreenHeight() - player->sprite()->height() * 0.5 * player->transform.scale.y)
         {
             dir.y = -1;
             player->sprite()->setColor(Color::getRandColor());
             mSoundManager->playAudio("explosion");
         }
-        if (player->transform.position.x > mRenderContext->getScreenWidth() - player->sprite()->width() * player->transform.scale.x)
+        if (player->transform.position.x > mRenderContext->getScreenWidth() - player->sprite()->width() * 0.5 * player->transform.scale.x)
         {
             dir.x = -1;
             player->sprite()->setColor(Color::getRandColor());
             mSoundManager->playAudio("explosion");
         }
-        if (player->transform.position.y < 0)
+        if (player->transform.position.y < 0 + player->sprite()->height() * 0.5 * player->transform.scale.y)
         {
             dir.y = 1;
             player->sprite()->setColor(Color::getRandColor());
             mSoundManager->playAudio("explosion");
         }
-        if (player->transform.position.x < 0)
+        if (player->transform.position.x < 0 + player->sprite()->width() * 0.5 * player->transform.scale.x)
         {
             dir.x = 1;
             player->sprite()->setColor(Color::getRandColor());
@@ -185,15 +190,13 @@ void Game::doLoop()
 
         //take the normalized direction and multiply it by the speed
         player->transform.position += dir.normalized() * speed * deltaTime.get();
+        //player->transform.rotationAngle += speed * deltaTime.get();
 
         //Update then draw player
         player->update();
 
-        mGraphicsSystem->draw(player->sprite()->toQuad(), player->transform.position, player->transform.scale, player->transform.rotationAngle);
-
-        //mText.draw(mGraphicsSystem->getRenderer());
-        //mText2.draw(mGraphicsSystem->getRenderer());
-
+        mGraphicsSystem->draw(player->sprite()->toQuad(player->transform));
+        mText.draw(mRenderContext->getRenderer());
         //flip
         mGraphicsSystem->flip();
 

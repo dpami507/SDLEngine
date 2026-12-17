@@ -1,15 +1,7 @@
 #pragma once
-#include "Vector2.h"
 #include "Sprite.h"
-#include "GameObjectManager.h"
 #include "Tracked.h"
-
-struct Transform : public engine::memory::Tracked
-{
-	engine::math::Vector2 position;
-	engine::math::Vector2 scale;
-	float rotationAngle;
-};
+#include "Transform.h"
 
 class GameObject : public engine::memory::Tracked
 {

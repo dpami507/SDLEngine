@@ -15,7 +15,9 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(SDL3_TTF)
 
-add_library(ui STATIC ${UI_SOURCES} "UIEngine.h")
+add_library(ui STATIC ${UI_SOURCES} "UIEngine.h"
+		FontManager.cpp
+		FontManager.h)
 
 target_include_directories(ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
