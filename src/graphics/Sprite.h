@@ -10,29 +10,26 @@ namespace engine::graphics
 {
 	class GraphicsSystem;
 
-	class Sprite : public engine::memory::Tracked
+	class Sprite : public memory::Tracked
 	{
 	public:
-		Sprite(GraphicsSystem* graphicsSystem, const std::string& filePath, float width, float height);
+		Sprite(const std::string& filePath, float width, float height);
 		~Sprite();
 
-		SDL_Surface* getSurface() const { return mSurface; }
 		unsigned int width() const { return mWidth; }
 		unsigned int height() const { return mHeight; }
-		engine::math::Vector2 size() const { return engine::math::Vector2(mWidth, mHeight); }
+		math::Vector2 size() const { return math::Vector2(mWidth, mHeight); }
 
-		void setColor(const engine::color::Color& color) { mColor = color; }
-		void draw(engine::math::Vector2 position, float angle);
+		void setColor(const color::Color& color) { mColor = color; }
+
+	protected:
+		SDL_Surface* mSurface = nullptr;
+		SDL_Texture* mTexture = nullptr;
 
 	private:
-		SDL_Surface* mSurface;
-		SDL_Texture* mTexture;
-		engine::color::Color mColor;
+		color::Color mColor;
 
-		GraphicsSystem* mGraphicsSystem;
-
-		SDL_FRect mRect;
-		SDL_FPoint mRectCenter;
+		friend class GraphicsSystem;
 
 		int mWidth;
 		int mHeight;

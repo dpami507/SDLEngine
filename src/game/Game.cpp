@@ -4,9 +4,6 @@
 #include "DeltaTime.h"
 
 #include "UIEngine.h"
-#include "Font.h"
-#include "Canvas.h"
-#include "Text.h"
 
 using namespace engine::debug;
 using namespace engine::math;
@@ -29,19 +26,17 @@ const uint16_t MAX_AUDIO_CLIPS = 16;
 // - Font Manager using Memory manager
 // - Implement Canvas'
 // - Implement Buttons
-// - Implement Color and Vector2 into Text
 // - Create network folder
 // - Move Asio to network folder
 // - Implement Componet Pattern
+// - Have Canvas create one large sprite to be drawn (canvas can store )
 //
 
-//Create static instance
 Game* Game::createInstance()
 {
     mpsInstance = new Game();
     return mpsInstance;
 }
-//Get static instance
 Game* Game::instnace()
 {
     if (mpsInstance == nullptr)
@@ -50,14 +45,13 @@ Game* Game::instnace()
     }
     return mpsInstance;
 }
-//Remove and cleanup static instance
 void Game::removeInstance()
 {
     delete mpsInstance;
     mpsInstance = nullptr;
 }
 
-//Initialize the Game
+// Initialize the Game
 bool Game::init(const uint32_t& width, const uint32_t& height, const uint32_t& gameFPS)
 {
     Debug::warn() << "Initializing Game";
@@ -94,7 +88,7 @@ bool Game::init(const uint32_t& width, const uint32_t& height, const uint32_t& g
     return true;
 
 }
-//Cleanup managers and Game
+// Cleanup managers and Game
 void Game::cleanup()
 {
     //Clean up managers
@@ -115,46 +109,40 @@ void Game::cleanup()
 }
 void Game::doLoop()
 {
-    //Load sounds
+    // Load sounds
     mSoundManager->loadAudio("explosion", "resources/explosion.wav");
 
-    //Create player
-    Sprite* sprite = new Sprite(mGraphicsSystem, "resources/dvd.png", 125, 58);
+    // Create player
+    Sprite* sprite = new Sprite("resources/dvd.png", 125, 58);
     GameObject* player = mGameObjectManager->instantiate();
     player->setSprite(sprite);
 
-    //Square variables
-    Vector2 dir = Vector2(1, 1);
-
+    // Set variables
     player->transform.position = Vector2(10, 10);
+    Vector2 dir = Vector2(1, 1);
+    double speed = 500;
 
-    //Keep speed the same for all fps
-    double speed = 450;
-
-    //Get array of keys and their state
-    const bool* keys = SDL_GetKeyboardState(nullptr);
-
-    //Create Timer
+    // Create Timer
     Timer frameTimer;
     DeltaTime deltaTime;
 
     UIEngine::init();
     Font mFont("resources/roboto.ttf", 50);
-
-    Text mText("Hello World!", &mFont, 100, 100);
+    Text mText("Hello World!", &mFont, { 100, 100 }, { 1, 1 }, { 0, 255, 0, 255 });
+    Text mText2("Goodbye World!", &mFont, { 100, 400 }, { 1, 1 }, { 255, 0, 0, 255 });
 
     deltaTime.start();
     while (mRunning) {
-        //Start timer
+        // Start timer
         frameTimer.start();
         deltaTime.update();
 
-        //Clear the screen to a color
+        // Clear the screen to a color
         mGraphicsSystem->clearToColor({ 0, 0, 0, 255 });
 
         EventSystem::instance()->update();
 
-        //Change direction if we hit a wall
+        // Change direction if we hit a wall
         if (player->transform.position.y > mGraphicsSystem->getWindowHeight() - player->sprite()->height())
         {
             dir.y = -1;
@@ -180,20 +168,22 @@ void Game::doLoop()
             mSoundManager->playAudio("explosion");
         }
 
-        mText.draw(mGraphicsSystem->getRenderer());
-
         //take the normalized direction and multiply it by the speed
         player->transform.position += dir.normalized() * speed * deltaTime.get();
 
         //Update then draw player
         player->update();
-        player->draw();
+
+        mGraphicsSystem->drawSprite(*player->sprite(), player->transform.position, player->transform.rotationAngle);
+
+        mText.draw(mGraphicsSystem->getRenderer());
+        mText2.draw(mGraphicsSystem->getRenderer());
 
         //flip
         mGraphicsSystem->flip();
 
         //Sleep until end of frame length
-        frameTimer.sleepUntilElapsed(mTargetFrameLengthMS);
+        frameTimer.sleepUntil(mTargetFrameLengthMS);
     }
 
     delete sprite;

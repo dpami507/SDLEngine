@@ -17,7 +17,9 @@ namespace engine::math
         static inline Vector2 right() { return Vector2(1, 0); }
         static inline Vector2 left() { return Vector2(-1, 0); }
 
-        Vector2(double x = 0, double y = 0) : x(x), y(y) {}
+        inline Vector2(double x, double y) : x(x), y(y) {}
+        inline Vector2(double val) : x(val), y(val) {}
+        inline Vector2() : x(0), y(0) {}
 
         //Return normalizied value
         Vector2 normalized();
@@ -44,6 +46,6 @@ namespace engine::math
         friend std::ostream& operator<<(std::ostream& os, const Vector2& vector);
 
         //Variables
-        double x, y;
+        float x, y;
     };
 }

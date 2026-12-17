@@ -13,8 +13,3 @@ void GameObject::update()
 {
 
 }
-//Draw gameObject
-void GameObject::draw()
-{
-	mSprite->draw(transform.position, transform.rotationAngle);
-}

@@ -1,46 +1,25 @@
 #include <iostream>
 #include <SDL3_ttf/SDL_ttf.h>
+#include <Tracked.h>
+
+// Included so all of UI is available by including this
+#include "Font.h"
+#include "Canvas.h"
+#include "Text.h"
 
 namespace engine::ui {
-	class UIEngine
+	class UIEngine : public engine::memory::Tracked
 	{
 	public:
-		UIEngine();
-		~UIEngine();
-
-		static UIEngine* createInstance();
-		static UIEngine* instnace();
-		static void removeInstance();
+		UIEngine() = default;
+		~UIEngine() = default;
 
 		static void init();
 		static void cleanup();
 
 	private:
-		static UIEngine* mpsInstance;
+
 	};
-
-	UIEngine* UIEngine::mpsInstance = nullptr;
-
-	UIEngine* UIEngine::createInstance()
-	{
-		mpsInstance = new UIEngine();
-		return mpsInstance;
-	}
-	UIEngine* UIEngine::instnace()
-	{
-		if (mpsInstance == nullptr)
-		{
-			createInstance();
-		}
-
-		return mpsInstance;
-	}
-	void UIEngine::removeInstance()
-	{
-		delete mpsInstance;
-		mpsInstance = nullptr;
-	}
-
 	void UIEngine::init()
 	{
 		TTF_Init();
@@ -48,13 +27,5 @@ namespace engine::ui {
 	void UIEngine::cleanup()
 	{
 		TTF_Quit();
-	}
-
-	UIEngine::UIEngine()
-	{
-	}
-
-	UIEngine::~UIEngine()
-	{
 	}
 }

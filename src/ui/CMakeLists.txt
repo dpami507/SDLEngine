@@ -5,6 +5,8 @@ file(GLOB_RECURSE UI_SOURCES CONFIGURE_DEPENDS
 #Add SDL3_TTF
 message("Downloading SDL3_TTF... Do not stop the process, it may take a while...")
 include(FetchContent)
+
+set(SDLTTF_VENDORED ON CACHE BOOL "" FORCE)
 FetchContent_Declare(
     SDL3_TTF
     GIT_REPOSITORY https://github.com/libsdl-org/SDL_ttf.git

@@ -5,6 +5,9 @@
 #include "Debug.h"
 #include "Color.h"
 
+#include "Vector2.h"
+#include "Sprite.h"
+
 namespace engine::graphics
 {
 	class GraphicsSystem : public engine::memory::Tracked
@@ -13,11 +16,13 @@ namespace engine::graphics
 		GraphicsSystem() = default;
 		~GraphicsSystem();
 
-		bool init(const uint32_t width, const uint32_t height);
+		bool init(uint32_t width, uint32_t height);
 		void cleanup();
 
 		inline uint32_t getWindowHeight() const { return mScreenHeight; };
 		inline uint32_t getWindowWidth() const { return mScreenWidth; };
+
+		void drawSprite(Sprite& sprite, const engine::math::Vector2& position, float angle);
 
 		void clearToColor(const engine::color::Color& color);
 		void flip();

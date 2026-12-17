@@ -1,7 +1,10 @@
 #pragma once
 #include <iostream>
-#include "UIElement.h"
 #include <SDL3_ttf/SDL_ttf.h>
+
+#include "UIElement.h"
+#include <Vector2.h>
+#include <Color.h>
 #include "Font.h"
 
 namespace engine::ui 
@@ -9,7 +12,7 @@ namespace engine::ui
 	class Text : public UIElement
 	{
 	public:
-		Text(const std::string& text, Font* font, float x = 0, float y = 0, float scaleX = 1, float scaleY = 1);
+		Text(const std::string& text, Font* font, const engine::math::Vector2& position = engine::math::Vector2(), const engine::math::Vector2& scale = engine::math::Vector2(1.0), const engine::color::Color& color = engine::color::Color());
 		~Text() = default;
 
 		void draw(SDL_Renderer* renderer) override;
@@ -17,7 +20,7 @@ namespace engine::ui
 	private:
 		std::string mText;
 		Font* mFont = nullptr;
-		float mX, mY;
-		float mScaleX, mScaleY;
+		engine::math::Vector2 mPosition, mScale;
+		engine::color::Color mColor;
 	};
 }

@@ -11,7 +11,7 @@
 #include "InputTranslator.h"
 
 
-static class Game : public EventListener
+class Game : public EventListener
 {
 public:
 

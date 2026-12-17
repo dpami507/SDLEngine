@@ -53,6 +53,24 @@ namespace engine::graphics
 		SDL_DestroyWindow(mWindow);
 	}
 
+	void GraphicsSystem::drawSprite(Sprite& sprite, const engine::math::Vector2& position, float angle) {
+
+		SDL_FRect rect;
+		SDL_FPoint rectCenter;
+
+		rect = { position.x, position.y, (float)sprite.width(),(float)sprite.height()};
+		rectCenter = { (float)sprite.width() / 2, (float)sprite.height() / 2 };
+
+		if (sprite.mTexture == nullptr)
+			sprite.mTexture = SDL_CreateTextureFromSurface(mRenderer, sprite.mSurface);
+		if (sprite.mTexture == nullptr)
+			return;
+
+		// Draw
+		SDL_SetTextureColorMod(sprite.mTexture, sprite.mColor.getRed(), sprite.mColor.getGreen(), sprite.mColor.getBlue());
+		SDL_RenderTextureRotated(mRenderer, sprite.mTexture, NULL, &rect, angle, &rectCenter, SDL_FLIP_NONE);
+	}
+
 	/*
 	*Clear the renderer to a color
 	@param Color to set screen to

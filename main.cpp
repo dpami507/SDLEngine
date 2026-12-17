@@ -1,15 +1,5 @@
-﻿#include <SDL3/SDL.h>
-#include <iostream>
-#include <cassert>
-
-#include "Game.h"
-#include "Vector2.h"
-#include "Sprite.h"
-#include "GameObject.h"
+﻿#include "Game.h"
 #include "MemoryTracker.h"
-#include "Timer.h"
-#include "Debug.h"
-#include "DeltaTime.h"
 #include "EventSystem.h"
 
 const int SCREEN_WIDTH = 800;

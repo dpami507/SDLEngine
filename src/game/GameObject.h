@@ -17,7 +17,6 @@ public:
 	void setSprite(engine::graphics::Sprite* sprite) { mSprite = sprite; }
 
 	void update();
-	void draw();
 
 	Transform transform;
 private:
