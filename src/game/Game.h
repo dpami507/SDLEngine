@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include "EventSystem.h"
 #include "InputTranslator.h"
+#include "RenderContext.h"
+#include "TextureManager.h"
 
 
 class Game : public EventListener
@@ -49,8 +51,11 @@ private:
 	static Game* mpsInstance;
 
 	//Managers
-	GameObjectManager* mGameObjectManager = nullptr;
+	engine::graphics::RenderContext* mRenderContext = nullptr;
 	engine::graphics::GraphicsSystem* mGraphicsSystem = nullptr;
+	engine::graphics::TextureManager* mTextureManager = nullptr;
+
+	GameObjectManager* mGameObjectManager = nullptr;
 	engine::audio::SoundManager* mSoundManager = nullptr;
 	engine::memory::MemoryManager* mMemoryManager = nullptr;
 	InputTranslator* mInputTranslator = nullptr;

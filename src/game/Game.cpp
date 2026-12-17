@@ -30,6 +30,7 @@ const uint16_t MAX_AUDIO_CLIPS = 16;
 // - Move Asio to network folder
 // - Implement Componet Pattern
 // - Have Canvas create one large sprite to be drawn (canvas can store )
+// - Texture Manager use Memory Manager for textures and surfaces
 //
 
 Game* Game::createInstance()
@@ -60,15 +61,19 @@ bool Game::init(const uint32_t& width, const uint32_t& height, const uint32_t& g
     setFPS(gameFPS);
 
     //Create manager
+    mRenderContext = new RenderContext();
     mGameObjectManager = new GameObjectManager();
     mGraphicsSystem = new GraphicsSystem();
     mSoundManager = new SoundManager();
     mMemoryManager = new MemoryManager();
     mInputTranslator = new InputTranslator();
+    mTextureManager = new TextureManager();
 
     bool init = true;
     init &= mMemoryManager->init({ GAME_OBJ_SIZE, AUDIO_CLIP_SIZE }, { MAX_GAME_OBJ_COUNT, MAX_AUDIO_CLIPS });
-    init &= mGraphicsSystem->init(width, height);
+    init &= mRenderContext->init(width, height);
+    init &= mTextureManager->init(mRenderContext);
+    init &= mGraphicsSystem->init(mRenderContext, mTextureManager);
     init &= mGameObjectManager->init(mMemoryManager);
     init &= mSoundManager->init(mMemoryManager);
     mInputTranslator->init();
@@ -86,7 +91,6 @@ bool Game::init(const uint32_t& width, const uint32_t& height, const uint32_t& g
     mRunning = true;
     Debug::success() << "Game Initialized";
     return true;
-
 }
 // Cleanup managers and Game
 void Game::cleanup()
@@ -95,25 +99,34 @@ void Game::cleanup()
     delete mGameObjectManager;
     mGameObjectManager = nullptr;
 
-    delete mGraphicsSystem;
-    mGraphicsSystem = nullptr;
+    delete mInputTranslator;
+    mInputTranslator = nullptr;
 
     delete mSoundManager;
     mSoundManager = nullptr;
 
+    delete mGraphicsSystem;
+    mGraphicsSystem = nullptr;
+
+    delete mTextureManager;
+    mTextureManager = nullptr;
+
+    delete mRenderContext;
+    mRenderContext = nullptr;
+
     delete mMemoryManager;
     mMemoryManager = nullptr;
-
-    delete mInputTranslator;
-    mInputTranslator = nullptr;
 }
 void Game::doLoop()
 {
     // Load sounds
     mSoundManager->loadAudio("explosion", "resources/explosion.wav");
 
+    // Register Textures
+    mTextureManager->registerTexture("dvd", "resources/dvd.png");
+
     // Create player
-    Sprite* sprite = new Sprite("resources/dvd.png", 125, 58);
+    Sprite* sprite = new Sprite("dvd", 125, 58);
     GameObject* player = mGameObjectManager->instantiate();
     player->setSprite(sprite);
 
@@ -143,13 +156,13 @@ void Game::doLoop()
         EventSystem::instance()->update();
 
         // Change direction if we hit a wall
-        if (player->transform.position.y > mGraphicsSystem->getWindowHeight() - player->sprite()->height())
+        if (player->transform.position.y > mRenderContext->getScreenHeight() - player->sprite()->height())
         {
             dir.y = -1;
             player->sprite()->setColor(Color::getRandColor());
             mSoundManager->playAudio("explosion");
         }
-        if (player->transform.position.x > mGraphicsSystem->getWindowWidth() - player->sprite()->width())
+        if (player->transform.position.x > mRenderContext->getScreenWidth() - player->sprite()->width())
         {
             dir.x = -1;
             player->sprite()->setColor(Color::getRandColor());
@@ -176,8 +189,8 @@ void Game::doLoop()
 
         mGraphicsSystem->drawSprite(*player->sprite(), player->transform.position, player->transform.rotationAngle);
 
-        mText.draw(mGraphicsSystem->getRenderer());
-        mText2.draw(mGraphicsSystem->getRenderer());
+        //mText.draw(mGraphicsSystem->getRenderer());
+        //mText2.draw(mGraphicsSystem->getRenderer());
 
         //flip
         mGraphicsSystem->flip();

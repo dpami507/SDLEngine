@@ -1,5 +1,4 @@
 #pragma once
-#include "SDL3/SDL_render.h"
 #include <iostream>
 
 #include "Tracked.h"
@@ -8,28 +7,24 @@
 
 namespace engine::graphics
 {
-	class GraphicsSystem;
-
 	class Sprite : public memory::Tracked
 	{
 	public:
-		Sprite(const std::string& filePath, float width, float height);
-		~Sprite();
+		Sprite(const std::string& textureKey, float width, float height);
+		~Sprite() = default;
 
 		unsigned int width() const { return mWidth; }
 		unsigned int height() const { return mHeight; }
 		math::Vector2 size() const { return math::Vector2(mWidth, mHeight); }
 
-		void setColor(const color::Color& color) { mColor = color; }
+		inline void setColor(const color::Color& color) { mColor = color; }
+		inline color::Color getColor() const { return mColor; }
 
-	protected:
-		SDL_Surface* mSurface = nullptr;
-		SDL_Texture* mTexture = nullptr;
+		std::string getTextureKey() const { return mTextureKey; }
 
 	private:
 		color::Color mColor;
-
-		friend class GraphicsSystem;
+		std::string mTextureKey;
 
 		int mWidth;
 		int mHeight;
