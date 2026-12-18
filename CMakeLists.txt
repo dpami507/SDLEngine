@@ -38,7 +38,6 @@ add_subdirectory(src/events)
 add_subdirectory(src/game)
 add_subdirectory(src/graphics)
 add_subdirectory(src/memory)
-add_subdirectory(src/ui)
 
 # Add source to this project's executable.
 add_executable (SDLProject "main.cpp")
@@ -52,7 +51,7 @@ target_link_libraries(asio INTERFACE Threads::Threads)
 # Link SDL3 library and asio
 target_link_libraries(SDLProject PRIVATE SDL3::SDL3)
 target_link_libraries(SDLProject PUBLIC asio)
-target_link_libraries(SDLProject PRIVATE audio core game graphics memory ui)
+target_link_libraries(SDLProject PRIVATE audio core game graphics memory)
 
 # Show DLLs
 add_custom_command(TARGET SDLProject POST_BUILD

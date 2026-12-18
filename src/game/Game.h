@@ -11,8 +11,6 @@
 #include "RenderContext.h"
 #include "TextureManager.h"
 
-#include "UIEngine.h"
-
 
 class Game : public EventListener
 {
@@ -55,8 +53,6 @@ private:
 	engine::graphics::RenderContext* mRenderContext = nullptr;
 	engine::graphics::GraphicsSystem* mGraphicsSystem = nullptr;
 	engine::graphics::TextureManager* mTextureManager = nullptr;
-
-	engine::ui::FontManager* mFontManager = nullptr;
 
 	GameObjectManager* mGameObjectManager = nullptr;
 	engine::audio::SoundManager* mSoundManager = nullptr;

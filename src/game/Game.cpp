@@ -3,8 +3,6 @@
 #include "Timer.h"
 #include "DeltaTime.h"
 
-#include "UIEngine.h"
-
 using namespace engine::debug;
 using namespace engine::math;
 using namespace engine::color;
@@ -12,7 +10,6 @@ using namespace engine::audio;
 using namespace engine::memory;
 using namespace engine::graphics;
 using namespace engine::time;
-using namespace engine::ui;
 
 Game* Game::mpsInstance = nullptr;
 
@@ -67,7 +64,6 @@ bool Game::init(const uint32_t& width, const uint32_t& height, const uint32_t& g
     mMemoryManager = new MemoryManager();
     mInputTranslator = new InputTranslator();
     mTextureManager = new TextureManager();
-    mFontManager = new FontManager();
 
     bool init = true;
     init &= mMemoryManager->init({ GAME_OBJ_SIZE, AUDIO_CLIP_SIZE }, { MAX_GAME_OBJ_COUNT, MAX_AUDIO_CLIPS });
@@ -76,7 +72,6 @@ bool Game::init(const uint32_t& width, const uint32_t& height, const uint32_t& g
     init &= mGraphicsSystem->init(mRenderContext, mTextureManager);
     init &= mGameObjectManager->init(mMemoryManager);
     init &= mSoundManager->init(mMemoryManager);
-    init &= mFontManager->init();
     mInputTranslator->init();
 
     if (init == false)
@@ -105,9 +100,6 @@ void Game::cleanup()
 
     delete mSoundManager;
     mSoundManager = nullptr;
-
-    delete mFontManager;
-    mFontManager = nullptr;
 
     delete mGraphicsSystem;
     mGraphicsSystem = nullptr;
@@ -144,12 +136,6 @@ void Game::doLoop()
     // Create Timer
     Timer frameTimer;
     DeltaTime deltaTime;
-
-    UIEngine::init();
-    mFontManager->registerFont("roboto48", "resources/roboto.ttf", 48);
-
-    Font* font = mFontManager->getFont("roboto48");
-    Text mText("Hello", font);
 
     deltaTime.start();
     while (mRunning) {
@@ -190,13 +176,12 @@ void Game::doLoop()
 
         //take the normalized direction and multiply it by the speed
         player->transform.position += dir.normalized() * speed * deltaTime.get();
-        //player->transform.rotationAngle += speed * deltaTime.get();
 
         //Update then draw player
         player->update();
 
         mGraphicsSystem->draw(player->sprite()->toQuad(player->transform));
-        mText.draw(mRenderContext->getRenderer());
+
         //flip
         mGraphicsSystem->flip();
 

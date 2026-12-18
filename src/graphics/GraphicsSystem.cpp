@@ -44,10 +44,6 @@ namespace engine::graphics
 		return SDL_FRect{ rect.x, rect.y, rect.w, rect.h };
 	}
 
-	/*
-	*Clear the renderer to a color
-	@param Color to set screen to
-	*/
 	void GraphicsSystem::clearToColor(const engine::color::Color& color)
 	{
 		//Set color to draw
@@ -55,7 +51,6 @@ namespace engine::graphics
 		//Clear the renderer with the color we just set
 		SDL_RenderClear(mRenderContext->getRenderer());
 	}
-	//Flips the graphics system
 	void GraphicsSystem::flip()
 	{
 		//Esetially a flip() function, takes the renderer and draws it

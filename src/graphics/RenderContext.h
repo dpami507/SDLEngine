@@ -17,8 +17,6 @@ namespace engine::graphics
         inline uint32_t getScreenWidth() const { return mScreenWidth; };
         inline uint32_t getScreenHeight() const { return mScreenHeight; };
 
-
-        SDL_Renderer* getRenderer();
     private:
         SDL_Window* mWindow;
         SDL_Renderer* mRenderer;
@@ -30,5 +28,6 @@ namespace engine::graphics
         friend class TextureManager;
 
         SDL_Window* getWindow();
+        SDL_Renderer* getRenderer();
     };
 }
